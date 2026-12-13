@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "yet-another-react-lightbox/styles.css";
+@import "yet-another-react-lightbox/plugins/captions.css";
+@import "yet-another-react-lightbox/plugins/counter.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f8fd;
+  --surface: #ffffff;
+  --surface-2: #eef2fb;
+  --fg: #0b1533;
+  --muted: #5a6585;
+  --border: #e2e7f2;
+  --ring: #1e4fd8;
+  --header: rgba(255, 255, 255, 0.78);
+  --shadow: 0 1px 2px rgb(10 31 92 / 0.04), 0 12px 32px -12px rgb(10 31 92 / 0.16);
+  --shadow-lg: 0 2px 4px rgb(10 31 92 / 0.05), 0 30px 60px -20px rgb(10 31 92 / 0.28);
+}
+.dark {
+  --bg: #040b22;
+  --surface: #0a1638;
+  --surface-2: #0f1e4a;
+  --fg: #eaf0ff;
+  --muted: #9aa7cb;
+  --border: rgb(255 255 255 / 0.09);
+  --ring: #e8c46a;
+  --header: rgba(4, 11, 34, 0.72);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.3), 0 30px 60px -20px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-navy-950: #040b22;
+  --color-navy-900: #06143d;
+  --color-navy-800: #0a1f5c;
+  --color-navy-700: #12307f;
+  --color-royal: #1e4fd8;
+  --color-orange: #f39c1f;
+  --color-orange-600: #e0860a;
+  --color-gold: #e8c46a;
+  --color-gold-300: #f3dc9e;
+  --color-wa: #25d366;
+  --font-display: "Sora", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-bangla: "Hind Siliguri", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: var(--shadow);
+  --shadow-lift: var(--shadow-lg);
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(1.75); opacity: 0; } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes twinkle { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.9; } }
+@keyframes drift { from { transform: translateY(0); } to { transform: translateY(-40px); } }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+html[lang="bn"] body { font-family: var(--font-bangla); line-height: 1.7; }
+html[lang="bn"] .font-display { font-family: "Hind Siliguri", "Sora", sans-serif; letter-spacing: 0; }
+html[lang="ar"] body { font-family: "Cairo", "Inter", ui-sans-serif, system-ui, sans-serif; line-height: 1.75; }
+html[lang="ar"] .font-display { font-family: "Cairo", "Sora", sans-serif; letter-spacing: 0; }
+/* Directional icons (arrows, chevrons) flip in right-to-left languages. */
+[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+::selection { background: #f39c1f; color: #06143d; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 6px; }
+
+.text-gradient-gold {
+  background: linear-gradient(100deg, #f39c1f 0%, #f3dc9e 45%, #e8c46a 70%, #f39c1f 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.bg-hero {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgb(30 79 216 / 0.55), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgb(243 156 31 / 0.16), transparent 60%),
+    linear-gradient(160deg, #040b22 0%, #06143d 45%, #0a1f5c 100%);
+}
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+.glass {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.04));
+  border: 1px solid rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+.gold-frame {
+  background: linear-gradient(135deg, #f3dc9e, #b8862b 40%, #f3dc9e 60%, #a8771f);
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, color-mix(in srgb, var(--surface-2) 60%, white 40%) 37%, var(--surface-2) 63%);
+  background-size: 400% 100%;
+  animation: var(--animate-shimmer);
+}
+.dark .skeleton {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.05) 25%, rgb(255 255 255 / 0.11) 37%, rgb(255 255 255 / 0.05) 63%);
+  background-size: 400% 100%;
+}
+.star { position: absolute; border-radius: 9999px; background: white; animation: twinkle var(--d, 4s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+@keyframes acc-down { from { height: 0; opacity: 0; } to { height: var(--radix-accordion-content-height); opacity: 1; } }
+@keyframes acc-up { from { height: var(--radix-accordion-content-height); opacity: 1; } to { height: 0; opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; } }
+@media (min-width: 640px) { @keyframes pop-in { from { opacity: 0; transform: translateY(calc(-50% + 16px)) scale(0.97); } to { opacity: 1; transform: translateY(-50%); } } }
