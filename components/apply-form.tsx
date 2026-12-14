@@ -9,6 +9,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { CheckCircle2, ChevronDown, Pencil, ShieldCheck, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { BrandIcon } from "./social-links";
+import { formCountries } from "@/data/form-countries";
 import { districts } from "@/data/districts";
 import { site } from "@/data/site";
 import { activeCountries, activeJobs, activeServices, cn, tl, waLink } from "@/lib/utils";
@@ -30,7 +31,10 @@ export function ApplyForm({ defaultJob, defaultService, defaultCountry, compact 
   const t = useTranslations("form");
   const locale = useLocale();
   const services = activeServices();
-  const countries = activeCountries();
+  const countries = useMemo(() => {
+    const live = activeCountries().map((c) => ({ slug: c.slug, name: c.name }));
+    return [...live, ...formCountries.filter((f) => !live.some((c) => c.slug === f.slug))];
+  }, []);
   const jobs = activeJobs();
 
   const schema = useMemo(
@@ -58,7 +62,7 @@ export function ApplyForm({ defaultJob, defaultService, defaultCountry, compact 
     resolver: zodResolver(schema),
     defaultValues: {
       service: defaultService ?? (defaultJob ? services[0]?.slug : ""),
-      country: defaultCountry ?? (defaultJob ? jobs.find((j) => j.slug === defaultJob)?.country : "") ?? "",
+      country: defaultCountry ?? (defaultJob ? jobs.find((j) => j.slug === defaultJob)?.country || "any" : "") ?? "",
       job: defaultJob ?? "",
       consent: false as unknown as true,
     },
@@ -72,7 +76,7 @@ export function ApplyForm({ defaultJob, defaultService, defaultCountry, compact 
     const found = j && jobs.find((x) => x.slug === j);
     if (found) {
       setValue("job", found.slug);
-      setValue("country", found.country);
+      setValue("country", found.country || "any");
       if (services[0]) setValue("service", services[0].slug);
     }
   }, [jobs, services, setValue]);

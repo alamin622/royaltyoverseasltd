@@ -5,5 +5,5 @@ export function Container({ className, ...props }: React.HTMLAttributes<HTMLDivE
 }
 
 export function Section({ className, ...props }: React.HTMLAttributes<HTMLElement>) {
-  return <section className={cn("relative py-20 sm:py-24 lg:py-28", className)} {...props} />;
+  return <section className={cn("relative py-12 sm:py-16 lg:py-20", className)} {...props} />;
 }

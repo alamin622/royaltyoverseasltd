@@ -34,6 +34,8 @@ export const activeJobs = () => jobs.filter((j) => isJobActive(j));
 export const activeServices = () => services.filter((s) => s.active);
 export const activeCountries = () => countries.filter((c) => c.active);
 export const countryBySlug = (slug: string) => countries.find((c) => c.slug === slug);
+/** True when a job is for this country (its own country or one of a general circular's countries). */
+export const jobInCountry = (job: Job, slug: string) => job.country === slug || !!job.countries?.includes(slug);
 
 const bnDigits = "০১২৩৪৫৬৭৮৯";
 export function num(n: number | string, locale: string): string {

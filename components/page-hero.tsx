@@ -18,7 +18,7 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-hero pb-20 pt-36 text-white sm:pb-24 sm:pt-44">
+    <section className="relative isolate overflow-hidden bg-hero pb-14 pt-32 text-white sm:pb-16 sm:pt-40">
       <Stars count={40} className="absolute inset-0 -z-10" />
       <div aria-hidden className="bg-grid absolute inset-0 -z-10 opacity-50" />
       <svg aria-hidden viewBox="0 0 1200 300" className="absolute -right-20 top-10 -z-10 hidden w-[720px] opacity-60 md:block">

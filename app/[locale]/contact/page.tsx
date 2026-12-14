@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale, t } = await setup(params);
   const cards = [
-    { icon: <Phone className="size-6" />, label: t("common.call"), value: site.phone, href: site.phoneHref, cls: "bg-orange/15 text-orange-600 dark:text-orange" },
+    { icon: <Phone className="size-6" />, label: t("common.call"), value: `${site.phone}\n${site.phone2}`, href: site.phoneHref, cls: "bg-orange/15 text-orange-600 dark:text-orange" },
     { icon: <BrandIcon name="whatsapp" className="size-6" />, label: t("common.whatsapp"), value: site.phone, href: waLink(t("form.msgHello")), cls: "bg-wa/15 text-wa" },
     { icon: <BrandIcon name="messenger" className="size-6" />, label: t("common.messenger"), value: "Royalty Overseas Ltd. RL-2827", href: site.social.messenger, cls: "bg-[#0084ff]/15 text-[#0084ff]" },
     { icon: <Mail className="size-6" />, label: t("common.email"), value: site.email, href: `mailto:${site.email}`, cls: "bg-royal/15 text-royal dark:text-[#8fb3ff]" },
@@ -39,7 +39,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                       <ArrowUpRight className="rtl-flip size-5 text-muted transition group-hover/spot:-translate-y-0.5 group-hover/spot:translate-x-0.5 group-hover/spot:text-orange" />
                     </div>
                     <p className="mt-6 text-sm text-muted">{c.label}</p>
-                    <p className="mt-1 break-words font-display text-lg font-bold text-fg"><bdi dir="ltr">{c.value}</bdi></p>
+                    <p className="mt-1 whitespace-pre-line break-words font-display text-lg font-bold text-fg"><bdi dir="ltr">{c.value}</bdi></p>
                   </Spotlight>
                 </a>
               </StaggerItem>

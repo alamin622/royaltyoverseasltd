@@ -61,6 +61,7 @@ export async function Footer() {
             <ul className="space-y-4 text-[15px]">
               <li className="flex gap-3"><MapPin className="mt-1 size-4 shrink-0 text-orange" /><span>{tl(site.address, locale)}</span></li>
               <li><a href={site.phoneHref} className="flex items-center gap-3 hover:text-gold"><Phone className="size-4 shrink-0 text-orange" /><span dir="ltr">{site.phone}</span></a></li>
+              <li><a href={site.phone2Href} className="flex items-center gap-3 hover:text-gold"><Phone className="size-4 shrink-0 text-orange" /><span dir="ltr">{site.phone2}</span></a></li>
               <li><a href={`mailto:${site.email}`} className="flex items-center gap-3 break-all hover:text-gold"><Mail className="size-4 shrink-0 text-orange" />{site.email}</a></li>
               {site.hours && <li className="flex items-center gap-3"><Clock className="size-4 shrink-0 text-orange" />{tl(site.hours, locale)}</li>}
             </ul>

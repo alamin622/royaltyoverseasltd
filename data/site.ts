@@ -15,6 +15,9 @@ export const site = {
   tagline: { bn: "উন্নত ভবিষ্যৎ শুরু এখান থেকেই", en: "Better Future Starts Here", ar: "المستقبل الأفضل يبدأ هنا", ms: "Masa Depan Lebih Baik Bermula Di Sini" } as L,
   phone: "+880 1622-274446",
   phoneHref: "tel:+8801622274446",
+  /** Second number printed on the Singapore and Italy circulars. */
+  phone2: "+880 1885-565159",
+  phone2Href: "tel:+8801885565159",
   /** Digits only, with country code, no plus — used for wa.me links. */
   whatsapp: "8801622274446",
   email: "royaltyoverseas@gmail.com",

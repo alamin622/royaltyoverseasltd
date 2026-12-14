@@ -77,9 +77,14 @@ export const services: Service[] = [
     slug: "air-ticketing",
     icon: "plane",
     title: { bn: "এয়ার টিকেট", en: "Air Ticketing", ar: "حجز تذاكر الطيران", ms: "Tiket Penerbangan" },
-    short: { bn: "ফ্লাইট বুকিং", en: "Flight booking", ar: "حجز الرحلات", ms: "Tempahan penerbangan" },
-    body: { bn: "", en: "" },
-    active: false, // TODO: confirm with client
+    short: { bn: "বিদেশগামী কর্মী ও যাত্রীদের জন্য ফ্লাইট বুকিং।", en: "Flight booking for overseas workers and travellers.", ar: "حجز رحلات الطيران للعمّال والمسافرين.", ms: "Tempahan penerbangan untuk pekerja dan pengembara." },
+    body: {
+      bn: "ভিসা হয়ে গেলে আপনার ফ্লাইটের টিকেট বুকিংয়েও আমরা সাহায্য করি। টিকেটের দাম ও সময় জানতে অফিসে বা WhatsApp-এ যোগাযোগ করুন।",
+      en: "Once your visa is ready, we also help book your flight. Contact the office or WhatsApp for fares and schedules.",
+      ar: "بعد جاهزية تأشيرتك نساعدك أيضًا في حجز رحلتك. تواصل مع المكتب أو عبر واتساب لمعرفة الأسعار والمواعيد.",
+      ms: "Setelah visa anda siap, kami juga membantu menempah penerbangan anda. Hubungi pejabat atau WhatsApp untuk tambang dan jadual.",
+    },
+    active: true,
   },
   {
     slug: "umrah-hajj",

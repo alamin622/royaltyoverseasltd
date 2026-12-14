@@ -3,7 +3,7 @@ import { Container, Section } from "@/components/ui/container";
 import { Reveal } from "@/components/reveal";
 import { CountryCard } from "@/components/country-card";
 import { CtaBand } from "@/components/cta-band";
-import { activeCountries, activeJobs, num } from "@/lib/utils";
+import { activeCountries, activeJobs, num, jobInCountry } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 import { setup } from "@/lib/page";
 
@@ -23,7 +23,7 @@ export default async function CountriesPage({ params }: { params: Promise<{ loca
         <Container className={list.length === 1 ? "" : "grid gap-5 sm:grid-cols-2 lg:grid-cols-3"}>
           {list.map((c, i) => (
             <Reveal key={c.slug} delay={i * 0.08}>
-              <CountryCard country={c} locale={locale} wide={list.length === 1} jobsLabel={t("trust.jobsCount", { count: num(jobs.filter((j) => j.country === c.slug).length, locale) })} />
+              <CountryCard country={c} locale={locale} wide={list.length === 1} jobsLabel={t("trust.jobsCount", { count: num(jobs.filter((j) => jobInCountry(j, c.slug)).length, locale) })} />
             </Reveal>
           ))}
           <Reveal><p className="mt-8 text-center text-muted">{t("sections.countriesText")}</p></Reveal>

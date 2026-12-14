@@ -81,7 +81,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   };
 
   return (
-    <html lang={locale} dir={localeInfo[locale].dir} suppressHydrationWarning>
+    <html lang={locale} dir={localeInfo[locale].dir} className="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <JsonLd data={org} />

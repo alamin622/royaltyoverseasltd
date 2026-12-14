@@ -35,13 +35,13 @@ export function LangSwitch({ className, full = false, up = false }: { className?
         aria-expanded={open}
         aria-label={t("language")}
         className={cn(
-          "inline-flex h-11 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition-colors",
+          "inline-flex h-11 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold transition-colors sm:gap-2",
           className,
         )}
       >
-        <Languages className="size-4" aria-hidden />
+        <Languages className="size-4 max-[359px]:hidden" aria-hidden />
         <span>{full ? localeInfo[locale].name : localeInfo[locale].short}</span>
-        <ChevronDown className={cn("size-3.5 transition-transform", open && "rotate-180")} aria-hidden />
+        <ChevronDown className={cn("size-3.5 transition-transform max-sm:hidden", open && "rotate-180")} aria-hidden />
       </button>
       <div
         role="menu"

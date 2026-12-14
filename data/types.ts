@@ -5,12 +5,23 @@ export type Job = {
   slug: string;
   title: L;
   company: L;
-  country: string; // slug from data/countries.ts
+  country: string; // slug from data/countries.ts ("" for a general circular)
+  /** General circular covering several countries: their slugs (flags are shown). */
+  countries?: string[];
   category: L;
   /** As printed on the circular. Leave currency empty until confirmed. */
   salary?: string;
   currency?: string;
+  /** Extra line under the salary, e.g. the taka equivalent printed on the poster. */
+  salaryNote?: L;
   accommodation?: L;
+  transport?: L;
+  workDays?: L;
+  visaType?: L;
+  /** Bullet points printed on the circular (benefits, conditions). */
+  highlights?: L[];
+  /** Contact person printed on the circular. */
+  contact?: { name: string; role: L; phone: string };
   food?: L;
   duty?: L;
   requirements?: L[];

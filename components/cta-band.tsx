@@ -12,7 +12,7 @@ import { waLink } from "@/lib/utils";
 export async function CtaBand() {
   const t = await getTranslations();
   return (
-    <section className="py-16 sm:py-24">
+    <section className="py-10 sm:py-14">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="relative isolate overflow-hidden rounded-[36px] bg-hero px-6 py-14 text-center text-white shadow-lift sm:px-12 sm:py-20">

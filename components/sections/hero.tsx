@@ -32,15 +32,15 @@ export function Hero({ job, countryName, countryCode }: { job?: Job; countryName
       <div aria-hidden className="absolute -right-40 top-1/3 -z-10 size-[520px] rounded-full bg-royal/30 blur-[120px]" />
       <div aria-hidden className="absolute -left-32 bottom-0 -z-10 size-[420px] rounded-full bg-orange/15 blur-[120px]" />
 
-      <div className="mx-auto grid min-h-[100svh] max-w-[1280px] items-center gap-10 px-4 pb-20 pt-32 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:px-8 lg:pb-24 lg:pt-36">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-10 px-4 pb-16 pt-28 sm:px-6 sm:pt-32 lg:min-h-[92svh] lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:px-8 lg:pb-20 lg:pt-36">
         <motion.div style={{ opacity: fade }} className="relative z-10 text-center lg:text-start">
           <motion.p {...up(0.1)} className="mx-auto inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-2 text-sm font-semibold text-gold lg:mx-0">
             <ShieldCheck className="size-4" />
             {t("hero.badge")}
           </motion.p>
 
-          <h1 className="mt-6 font-display text-[clamp(2.4rem,6.4vw,4.6rem)] font-extrabold leading-[1.05] tracking-tight">
-            <motion.span {...up(0.2)} className="block">{t("hero.title1")}</motion.span>
+          <h1 className="mt-6 font-display text-[clamp(1.85rem,4.2vw+0.6rem,3.5rem)] font-extrabold leading-[1.12] tracking-tight">
+            <motion.span {...up(0.2)} className="block sm:whitespace-nowrap">{t("hero.title1")}</motion.span>
             <motion.span {...up(0.32)} className="text-gradient-gold block pb-2">{t("hero.title2")}</motion.span>
           </h1>
 
@@ -77,14 +77,20 @@ export function Hero({ job, countryName, countryCode }: { job?: Job; countryName
           </motion.ul>
         </motion.div>
 
-        <motion.div style={{ y: yArt }} className="relative mx-auto w-full max-w-[560px]">
-          <motion.div
-            initial={reduce ? false : { opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, ease, delay: 0.2 }}
-            className="animate-float"
-          >
-            <GlobeScene from={t("common.cityFrom")} to={t("common.cityTo")} />
+        <div className="mx-auto w-full max-w-[560px] lg:relative">
+          {/* Phones/tablets: the globe sits behind the title as a soft backdrop. Desktop: its own column. */}
+          <motion.div style={{ y: yArt }} className="pointer-events-none absolute left-1/2 top-[5.5rem] -z-[1] w-[118vw] max-w-[640px] -translate-x-1/2 opacity-[0.42] sm:top-20 sm:w-[92vw] lg:pointer-events-auto lg:static lg:z-auto lg:w-full lg:max-w-none lg:translate-x-0 lg:opacity-100">
+            <motion.div
+              initial={reduce ? false : { opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.2, ease, delay: 0.2 }}
+              className="animate-float"
+            >
+              <GlobeScene
+                label={t("globe.label")}
+                cities={(["dhaka", "saudi", "kuwait", "dubai", "malaysia", "singapore", "italy", "greece"] as const).map((id) => ({ id, label: t(`globe.${id}`) }))}
+              />
+            </motion.div>
           </motion.div>
 
           {job && (
@@ -92,7 +98,7 @@ export function Hero({ job, countryName, countryCode }: { job?: Job; countryName
               initial={reduce ? false : { opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.9, ease }}
-              className="glass relative -mt-16 rounded-3xl p-4 shadow-2xl sm:absolute sm:-bottom-2 sm:left-0 sm:mt-0 sm:w-[330px] lg:-left-10"
+              className="glass relative mx-auto w-full max-w-[380px] rounded-3xl p-4 shadow-2xl lg:absolute lg:-bottom-2 lg:-left-10 lg:mx-0 lg:w-[330px]"
             >
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-xs font-semibold text-wa">
@@ -142,7 +148,7 @@ export function Hero({ job, countryName, countryCode }: { job?: Job; countryName
               </Link>
             </motion.div>
           )}
-        </motion.div>
+        </div>
       </div>
 
       <a href="#next" aria-label={t("hero.scroll")} className={cn("absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs text-white/50 hover:text-white lg:flex")}>

@@ -1,7 +1,7 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import { ArrowUpRight, Banknote, BedDouble, Clock, UtensilsCrossed, CalendarDays } from "lucide-react";
+import { ArrowUpRight, Banknote, BedDouble, Clock, UtensilsCrossed, CalendarDays, CalendarCheck, CheckCircle2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { SmartImage } from "./smart-image";
 import { BrandIcon } from "./social-links";
@@ -31,9 +31,11 @@ export function JobCard({ job, className }: { job: Job; className?: string }) {
   const facts = [
     job.salary && { icon: Banknote, label: t("jobs.salary"), value: salaryText(job, locale), accent: true },
     job.accommodation && { icon: BedDouble, label: t("jobs.accommodation"), value: tl(job.accommodation, locale) },
-    job.food && { icon: UtensilsCrossed, label: t("jobs.food"), value: tl(job.food, locale) },
     job.duty && { icon: Clock, label: t("jobs.duty"), value: tl(job.duty, locale) },
-  ].filter(Boolean) as { icon: typeof Banknote; label: string; value: string; accent?: boolean }[];
+    job.workDays && { icon: CalendarCheck, label: t("jobs.workDays"), value: tl(job.workDays, locale) },
+    job.food && { icon: UtensilsCrossed, label: t("jobs.food"), value: tl(job.food, locale) },
+  ].filter(Boolean).slice(0, 4) as { icon: typeof Banknote; label: string; value: string; accent?: boolean }[];
+  const many = (job.countries ?? []).map(countryBySlug).filter((c) => !!c);
 
   return (
     <article
@@ -52,6 +54,14 @@ export function JobCard({ job, className }: { job: Job; className?: string }) {
         <div className="absolute start-4 top-4 flex gap-2">
           {job.urgent && <span className="rounded-full bg-orange px-3 py-1 text-xs font-bold text-navy-900 shadow">{t("jobs.urgent")}</span>}
         </div>
+        {!country && many.length > 0 && (
+          <span className="absolute bottom-4 start-4 inline-flex items-center gap-2 rounded-full bg-white/90 py-1.5 pe-3 ps-2 text-sm font-semibold text-navy-900 backdrop-blur">
+            <span className="flex -space-x-1.5 rtl:space-x-reverse">
+              {many.map((c) => <Image key={c.slug} src={`/images/flags/${c.code}.svg`} alt="" width={22} height={22} className="size-[22px] rounded-full object-cover ring-2 ring-white" />)}
+            </span>
+            {t("jobs.anyCountry")}
+          </span>
+        )}
         {country && (
           <span className="absolute bottom-4 start-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-sm font-semibold text-navy-900 backdrop-blur">
             <Image src={`/images/flags/${country.code}.svg`} alt="" width={20} height={14} className="rounded-[2px]" />
@@ -68,11 +78,21 @@ export function JobCard({ job, className }: { job: Job; className?: string }) {
         <h3 className="mt-1 font-display text-xl font-bold text-fg sm:text-2xl">
           <Link href={`/jobs/${job.slug}`} className="transition-colors hover:text-orange">{tl(job.title, locale)}</Link>
         </h3>
-        <dl className="mt-5 grid grid-cols-2 gap-2.5">
+        {facts.length === 0 && job.highlights?.length ? (
+          <ul className="mt-5 space-y-2.5">
+            {job.highlights.slice(0, 4).map((h) => (
+              <li key={h.en} className="flex items-start gap-2.5 text-[15px] text-fg">
+                <CheckCircle2 className="mt-0.5 size-[18px] shrink-0 text-orange" />
+                {tl(h, locale)}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <dl className={cn("mt-5 grid grid-cols-2 gap-2.5", facts.length === 0 && "hidden")}>
           {facts.map((f) => (
             <div key={f.label} className="rounded-2xl bg-surface-2 px-3 py-2.5 transition-colors group-hover:bg-orange/[0.07]">
               <dt className="flex items-center gap-1.5 text-xs text-muted"><f.icon className="size-3.5" />{f.label}</dt>
-              <dd className={cn("mt-0.5 truncate font-display text-[15px] font-bold", f.accent ? "text-orange-600 dark:text-orange" : "text-fg")}>{f.value}</dd>
+              <dd title={f.value} className={cn("mt-0.5 truncate font-display text-[15px] font-bold", f.accent ? "text-orange-600 dark:text-orange" : "text-fg")}>{f.value}</dd>
             </div>
           ))}
         </dl>

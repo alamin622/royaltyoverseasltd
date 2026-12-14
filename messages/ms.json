@@ -47,9 +47,7 @@
     "sample": "Gambar contoh",
     "lightMode": "Mod cerah",
     "darkMode": "Mod gelap",
-    "backToTop": "Kembali ke atas",
-    "cityFrom": "Dhaka",
-    "cityTo": "Riyadh"
+    "backToTop": "Kembali ke atas"
   },
   "hero": {
     "badge": "Berlesen Kerajaan · RL-2827",
@@ -72,7 +70,8 @@
     "destTitle": "Mengambil pekerja untuk",
     "jobsTitle": "Jawatan dibuka",
     "jobsUnit": "iklan",
-    "jobsCount": "{count} iklan jawatan"
+    "jobsCount": "{count} iklan jawatan",
+    "countriesCount": "{count} negara"
   },
   "sections": {
     "jobsEyebrow": "Sedang mengambil",
@@ -95,7 +94,7 @@
     "licenseText": "Nombor lesen pengambilan kami ialah RL-2827. Mana-mana agensi boleh disemak di laman web rasmi BMET.",
     "galleryEyebrow": "Galeri foto",
     "galleryTitle": "Detik-detik kami",
-    "galleryText": "Foto sebenar dari pejabat, majlis penghantaran penerbangan dan acara kami.",
+    "galleryText": "Mereka yang telah kami hantar ke luar negara — gambar sebenar penyerahan visa dan lepas pergi di lapangan terbang.",
     "videosEyebrow": "Galeri video",
     "videosTitle": "Royalty Overseas dalam video",
     "videosText": "Video dan Shorts dari saluran YouTube kami.",
@@ -147,7 +146,13 @@
     "poster": "Iklan",
     "zoom": "Lihat lebih besar",
     "overview": "Ringkasan jawatan",
-    "contactForJob": "Tanya tentang jawatan ini"
+    "contactForJob": "Tanya tentang jawatan ini",
+    "workDays": "Hari bekerja",
+    "transport": "Pengangkutan",
+    "visaType": "Jenis visa",
+    "highlights": "Sorotan",
+    "contactPerson": "Pegawai untuk dihubungi",
+    "anyCountry": "Beberapa negara"
   },
   "form": {
     "title": "Borang permohonan",
@@ -226,7 +231,7 @@
     "processTitle": "Proses permohonan",
     "processText": "Setiap langkah dari permohonan hingga penerbangan.",
     "galleryTitle": "Galeri foto",
-    "galleryText": "Foto sebenar dari pejabat, penghantaran penerbangan, latihan dan acara kami.",
+    "galleryText": "Gambar sebenar: penyerahan visa di pejabat kami dan lepas pergi di lapangan terbang.",
     "galleryEmpty": "Foto sebenar kami akan ditambah di sini tidak lama lagi. Sementara itu, lihat kami di Facebook dan Instagram.",
     "catAll": "Semua",
     "catSendoff": "Penghantaran penerbangan",
@@ -287,5 +292,16 @@
       "Sebelum sebarang bayaran atas nama Royalty Overseas Service Ltd., sahkan dengan pejabat kami dan sentiasa minta resit.",
       "Logo, nama dan kandungan laman web ini milik Royalty Overseas Service Ltd."
     ]
+  },
+  "globe": {
+    "label": "Laluan penerbangan dari Dhaka ke Arab Saudi, Kuwait, Dubai, Malaysia, Singapura, Itali dan Greece",
+    "dhaka": "Dhaka",
+    "saudi": "Arab Saudi",
+    "kuwait": "Kuwait",
+    "dubai": "Dubai",
+    "malaysia": "Malaysia",
+    "singapore": "Singapura",
+    "italy": "Itali",
+    "greece": "Greece"
   }
 }

@@ -47,9 +47,7 @@
     "sample": "Sample image",
     "lightMode": "Light mode",
     "darkMode": "Dark mode",
-    "backToTop": "Back to top",
-    "cityFrom": "Dhaka",
-    "cityTo": "Riyadh"
+    "backToTop": "Back to top"
   },
   "hero": {
     "badge": "Govt. Licensed · RL-2827",
@@ -72,7 +70,8 @@
     "destTitle": "Hiring for",
     "jobsTitle": "Open jobs",
     "jobsUnit": "circulars",
-    "jobsCount": "{count} circular(s)"
+    "jobsCount": "{count} circular(s)",
+    "countriesCount": "{count} countries"
   },
   "sections": {
     "jobsEyebrow": "Now hiring",
@@ -95,7 +94,7 @@
     "licenseText": "Our recruiting license number is RL-2827. Any agency can be looked up on BMET's official website.",
     "galleryEyebrow": "Photo gallery",
     "galleryTitle": "Our moments",
-    "galleryText": "Real photos from our office, flight send-offs and events.",
+    "galleryText": "People we have sent abroad — real photos of visa handovers and airport send-offs.",
     "videosEyebrow": "Video gallery",
     "videosTitle": "Royalty Overseas on video",
     "videosText": "Videos and Shorts from our YouTube channel.",
@@ -147,7 +146,13 @@
     "poster": "Circular",
     "zoom": "View larger",
     "overview": "Job overview",
-    "contactForJob": "Ask about this job"
+    "contactForJob": "Ask about this job",
+    "workDays": "Working days",
+    "transport": "Transport",
+    "visaType": "Visa type",
+    "highlights": "Highlights",
+    "contactPerson": "Contact person",
+    "anyCountry": "Several countries"
   },
   "form": {
     "title": "Application form",
@@ -226,7 +231,7 @@
     "processTitle": "Application process",
     "processText": "Every step from application to flight.",
     "galleryTitle": "Photo gallery",
-    "galleryText": "Real photos from our office, flight send-offs, training and events.",
+    "galleryText": "Real photos: visa handovers at our office and send-offs at the airport.",
     "galleryEmpty": "Our real photos will be added here soon. Meanwhile, see us on Facebook and Instagram.",
     "catAll": "All",
     "catSendoff": "Flight send-off",
@@ -287,5 +292,16 @@
       "Before any payment in the name of Royalty Overseas Service Ltd., verify with our office and always take a receipt.",
       "The logo, name and content of this website belong to Royalty Overseas Service Ltd."
     ]
+  },
+  "globe": {
+    "label": "Flight routes from Dhaka to Saudi Arabia, Kuwait, Dubai, Malaysia, Singapore, Italy and Greece",
+    "dhaka": "Dhaka",
+    "saudi": "Saudi Arabia",
+    "kuwait": "Kuwait",
+    "dubai": "Dubai",
+    "malaysia": "Malaysia",
+    "singapore": "Singapore",
+    "italy": "Italy",
+    "greece": "Greece"
   }
 }

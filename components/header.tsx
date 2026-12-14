@@ -30,6 +30,7 @@ export function Header({ themeLabels }: { themeLabels: { light: string; dark: st
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [hover, setHover] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -76,33 +77,58 @@ export function Header({ themeLabels }: { themeLabels: { light: string; dark: st
         </div>
 
         <div className={cn("mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-4 transition-all duration-500 sm:px-6 lg:px-8", solid ? "h-16 sm:h-[72px]" : "h-[72px] sm:h-20")}>
-          <Link href="/" className="shrink-0" aria-label="Royalty Overseas — Home">
-            <BrandLogo variant={solid ? "auto" : "white"} className={cn("transition-all duration-500", solid ? "h-9 sm:h-10" : "h-10 sm:h-12")} />
-          </Link>
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <Link href="/" className="shrink-0" aria-label="Royalty Overseas — Home">
+              <BrandLogo variant={solid ? "auto" : "white"} className={cn("transition-all duration-500", solid ? "h-8 sm:h-10" : "h-9 sm:h-12")} />
+            </Link>
+            {/* licence badge — always visible on phones/tablets (desktop shows it in the top strip) */}
+            <span
+              className={cn(
+                "shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-bold tracking-wide sm:px-2.5 sm:text-xs lg:hidden",
+                solid ? "border-orange/40 bg-orange/10 text-orange-600 dark:text-gold" : "border-gold/45 bg-gold/10 text-gold",
+              )}
+            >
+              {site.license}
+            </span>
+          </div>
 
-          <nav className="hidden xl:block" aria-label="Main">
-            <ul className="flex items-center gap-1">
+          <nav className="hidden xl:block" aria-label="Main" onMouseLeave={() => setHover(null)}>
+            <ul className="flex items-center gap-0.5">
               {items.map((it) => (
-                <li key={it.key} className="group relative">
+                <li key={it.key} className="group relative" onMouseEnter={() => setHover(it.key)} onFocus={() => setHover(it.key)}>
+                  {/* premium hover box that glides from item to item */}
+                  {hover === it.key && (
+                    <motion.span
+                      layoutId="nav-hover"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      className={cn(
+                        "pointer-events-none absolute inset-0 rounded-xl border shadow-[0_8px_24px_-10px_rgb(243_156_31/0.55)]",
+                        solid
+                          ? "border-orange/30 bg-gradient-to-b from-orange/15 to-orange/5"
+                          : "border-white/20 bg-gradient-to-b from-white/[0.16] to-white/[0.04] backdrop-blur-md",
+                      )}
+                    />
+                  )}
                   <Link
                     href={it.href}
                     className={cn(
-                      "relative flex h-11 items-center gap-1 rounded-full px-3.5 text-[15px] font-medium transition-colors",
-                      solid ? "text-fg/80 hover:text-fg" : "text-white/80 hover:text-white",
-                      isActive(it.href) && (solid ? "text-fg" : "text-white"),
+                      "relative flex h-11 items-center gap-1 rounded-xl px-3.5 text-[15px] font-medium transition-colors duration-300",
+                      solid ? "text-fg/80" : "text-white/80",
+                      hover === it.key && (solid ? "text-orange-600 dark:text-gold" : "text-gold"),
+                      isActive(it.href) && hover !== it.key && (solid ? "text-fg" : "text-white"),
                     )}
                   >
                     {t(it.key)}
                     {it.children && <ChevronDown className="size-3.5 transition-transform group-hover:rotate-180" />}
                     {isActive(it.href) && (
-                      <motion.span layoutId="nav-dot" className="absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-orange" />
+                      <motion.span layoutId="nav-dot" className="absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-orange to-gold" />
                     )}
                   </Link>
                   {it.children && (
                     <div className="invisible absolute left-1/2 top-full w-48 -translate-x-1/2 translate-y-2 pt-2 opacity-0 transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                       <div className="rounded-2xl border border-border bg-surface p-2 shadow-lift">
                         {it.children.map((c) => (
-                          <Link key={c.key} href={c.href} className="flex h-11 items-center justify-between rounded-xl px-3 text-sm font-medium text-fg hover:bg-surface-2">
+                          <Link key={c.key} href={c.href} className="flex h-11 items-center justify-between rounded-xl px-3 text-sm font-medium text-fg transition-colors hover:bg-orange/10 hover:text-orange-600 dark:hover:text-gold">
                             {t(c.key)} <ArrowUpRight className="rtl-flip size-4 text-muted" />
                           </Link>
                         ))}
@@ -114,9 +140,9 @@ export function Header({ themeLabels }: { themeLabels: { light: string; dark: st
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <LangSwitch className={cn("hidden sm:inline-flex", solid ? "border-border text-fg hover:border-orange" : "border-white/20 text-white hover:border-white/60")} />
-            <ThemeToggle label={themeLabels} className={solid ? "border-border text-fg hover:border-orange" : "border-white/20 text-white hover:border-white/60"} />
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <LangSwitch className={cn("h-10 px-2.5 sm:h-11 sm:px-3.5", solid ? "border-border text-fg hover:border-orange" : "border-white/20 text-white hover:border-white/60")} />
+            <ThemeToggle label={themeLabels} className={cn("size-10 sm:size-11", solid ? "border-border text-fg hover:border-orange" : "border-white/20 text-white hover:border-white/60")} />
             <Button asChild size="md" className="hidden md:inline-flex">
               <Link href="/apply">{t("apply")}</Link>
             </Button>
@@ -126,7 +152,7 @@ export function Header({ themeLabels }: { themeLabels: { light: string; dark: st
                 <button
                   type="button"
                   aria-label={t("menu")}
-                  className={cn("grid size-11 place-items-center rounded-full border xl:hidden", solid ? "border-border text-fg" : "border-white/20 text-white")}
+                  className={cn("grid size-10 place-items-center rounded-full border sm:size-11 xl:hidden", solid ? "border-border text-fg" : "border-white/20 text-white")}
                 >
                   <Menu className="size-5" />
                 </button>

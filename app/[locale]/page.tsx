@@ -25,7 +25,7 @@ import { gallery } from "@/data/gallery";
 import { videos } from "@/data/videos";
 import { faqs } from "@/data/faqs";
 import { testimonials } from "@/data/testimonials";
-import { activeCountries, activeJobs, activeServices, countryBySlug, num, tl, waLink } from "@/lib/utils";
+import { activeCountries, activeJobs, activeServices, countryBySlug, jobInCountry, num, tl, waLink } from "@/lib/utils";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -42,7 +42,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const trust = [
     { icon: ShieldCheck, title: t("trust.licenseTitle"), value: site.license, accent: true },
     { icon: MapPin, title: t("trust.officeTitle"), value: t("trust.officeValue") },
-    { icon: Building2, title: t("trust.destTitle"), value: countries.map((c) => tl(c.name, locale)).join(", ") },
+    { icon: Building2, title: t("trust.destTitle"), value: t("trust.countriesCount", { count: num(countries.length, locale) }) },
     { icon: ListChecks, title: t("trust.jobsTitle"), value: t("trust.jobsCount", { count: num(jobs.length, locale) }) },
   ];
   const why = [
@@ -132,7 +132,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className={countries.length === 1 ? "" : "grid gap-5 sm:grid-cols-2 lg:grid-cols-4"}>
             {countries.map((c, i) => (
               <Reveal key={c.slug} delay={i * 0.08}>
-                <CountryCard country={c} locale={locale} wide={countries.length === 1} jobsLabel={t("trust.jobsCount", { count: num(jobs.filter((j) => j.country === c.slug).length, locale) })} />
+                <CountryCard country={c} locale={locale} wide={countries.length === 1} jobsLabel={t("trust.jobsCount", { count: num(jobs.filter((j) => jobInCountry(j, c.slug)).length, locale) })} />
               </Reveal>
             ))}
           </div>

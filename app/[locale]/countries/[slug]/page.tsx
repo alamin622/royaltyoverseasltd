@@ -8,7 +8,7 @@ import { JobCard } from "@/components/job-card";
 import { PlaceholderArt } from "@/components/placeholder-art";
 import { CtaBand } from "@/components/cta-band";
 import { routing } from "@/i18n/routing";
-import { activeCountries, activeJobs, tl } from "@/lib/utils";
+import { activeCountries, activeJobs, tl, jobInCountry } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 import { setup } from "@/lib/page";
 
@@ -31,7 +31,7 @@ export default async function CountryPage({ params }: P) {
   const { locale, t } = await setup(params);
   const c = activeCountries().find((x) => x.slug === slug);
   if (!c) notFound();
-  const jobs = activeJobs().filter((j) => j.country === c.slug);
+  const jobs = activeJobs().filter((j) => jobInCountry(j, c.slug));
   return (
     <>
       <PageHero title={tl(c.name, locale)} text={tl(c.description, locale)} homeLabel={t("common.home")} crumbs={[{ href: "/countries", label: t("nav.countries") }, { label: tl(c.name, locale) }]}>

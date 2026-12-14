@@ -3,8 +3,8 @@ import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
-/** Runs before paint so the page never flashes the wrong theme. */
-export const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}if(t==='dark')document.documentElement.classList.add('dark')}catch(e){}})()`;
+/** Runs before paint so the page never flashes the wrong theme. Dark is the default. */
+export const themeScript = `(function(){try{var t=localStorage.getItem('theme')||'dark';document.documentElement.classList.toggle('dark',t!=='light')}catch(e){}})()`;
 
 export function ThemeToggle({ className, label }: { className?: string; label: { light: string; dark: string } }) {
   const [dark, setDark] = useState<boolean | null>(null);

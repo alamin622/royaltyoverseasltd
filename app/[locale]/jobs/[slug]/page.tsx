@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { AlertCircle, Banknote, BedDouble, Briefcase, Building2, CalendarDays, Clock, FileText, Users, UtensilsCrossed } from "lucide-react";
+import { AlertCircle, Banknote, BedDouble, Briefcase, Building2, Bus, CalendarCheck, CalendarDays, CheckCircle2, Clock, FileText, Sparkles, Stamp, UserRound, Users, UtensilsCrossed } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { Container, Section } from "@/components/ui/container";
 import { Reveal } from "@/components/reveal";
@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: P) {
   const job = jobs.find((j) => j.slug === slug);
   if (!job) return {};
   const country = countryBySlug(job.country);
-  const title = `${tl(job.title, locale)} — ${tl(country?.name, locale)}`;
-  const m = pageMeta({ locale, path: `/jobs/${slug}/`, title, description: `${tl(job.company, locale)} · ${tl(country?.name, locale)}` });
+  const title = country ? `${tl(job.title, locale)} — ${tl(country.name, locale)}` : tl(job.title, locale);
+  const m = pageMeta({ locale, path: `/jobs/${slug}/`, title, description: country ? `${tl(job.company, locale)} · ${tl(country.name, locale)}` : tl(job.company, locale) });
   return isJobActive(job) ? m : { ...m, robots: { index: false } };
 }
 
@@ -50,15 +50,21 @@ export default async function JobPage({ params }: P) {
   const rows = [
     { icon: Building2, label: t("jobs.company"), value: tl(job.company, locale) },
     country && { icon: Briefcase, label: t("jobs.country"), value: tl(country.name, locale) },
+    !country && many_names(job, locale) && { icon: Briefcase, label: t("jobs.country"), value: many_names(job, locale) },
     { icon: Briefcase, label: t("jobs.category"), value: tl(job.category, locale) },
-    job.salary && { icon: Banknote, label: t("jobs.salary"), value: salaryText(job, locale), accent: true },
+    job.salary && { icon: Banknote, label: t("jobs.salary"), value: salaryText(job, locale), note: job.salaryNote && tl(job.salaryNote, locale), accent: true },
+    job.visaType && { icon: Stamp, label: t("jobs.visaType"), value: tl(job.visaType, locale) },
+    job.workDays && { icon: CalendarCheck, label: t("jobs.workDays"), value: tl(job.workDays, locale) },
     job.accommodation && { icon: BedDouble, label: t("jobs.accommodation"), value: tl(job.accommodation, locale) },
+    job.transport && { icon: Bus, label: t("jobs.transport"), value: tl(job.transport, locale) },
     job.food && { icon: UtensilsCrossed, label: t("jobs.food"), value: tl(job.food, locale) },
     job.duty && { icon: Clock, label: t("jobs.duty"), value: tl(job.duty, locale) },
     job.vacancies && { icon: Users, label: t("jobs.vacancies"), value: num(job.vacancies, locale) },
     job.datePosted && { icon: CalendarDays, label: t("jobs.posted"), value: formatDate(job.datePosted, locale) },
     job.deadline && { icon: CalendarDays, label: t("jobs.deadline"), value: formatDate(job.deadline, locale) },
-  ].filter(Boolean) as { icon: typeof Banknote; label: string; value: string; accent?: boolean }[];
+    job.contact && { icon: UserRound, label: t("jobs.contactPerson"), value: `${job.contact.name} · ${tl(job.contact.role, locale)}`, href: `tel:${job.contact.phone.replace(/[\s-]/g, "")}`, note: job.contact.phone },
+  ].filter(Boolean) as { icon: typeof Banknote; label: string; value: string; note?: string; href?: string; accent?: boolean }[];
+  const many = (job.countries ?? []).map(countryBySlug).filter((c) => !!c);
 
   // JobPosting only for active jobs that have a real posting date (Google requires datePosted).
   const schema =
@@ -97,6 +103,12 @@ export default async function JobPage({ params }: P) {
               {tl(country.name, locale)}
             </span>
           )}
+          {!country && many.map((c) => (
+            <span key={c.slug} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-sm font-semibold backdrop-blur">
+              <Image src={`/images/flags/${c.code}.svg`} alt="" width={22} height={15} className="rounded-[2px]" />
+              {tl(c.name, locale)}
+            </span>
+          ))}
           {job.urgent && active && <span className="rounded-full bg-orange px-4 py-2 text-sm font-bold text-navy-900">{t("jobs.urgent")}</span>}
           {job.salary && <span className="rounded-full border border-gold/40 px-4 py-2 text-sm font-semibold text-gold">{t("jobs.salary")}: {salaryText(job, locale)}</span>}
         </div>
@@ -127,11 +139,22 @@ export default async function JobPage({ params }: P) {
                   <dl className="mt-6 divide-y divide-border">
                     {rows.map((r) => (
                       <div key={r.label} className="flex items-center justify-between gap-4 py-3.5">
-                        <dt className="flex items-center gap-3 text-muted"><r.icon className="size-5 text-orange" />{r.label}</dt>
-                        <dd className={`text-end font-display font-bold ${r.accent ? "text-xl text-orange-600 dark:text-orange" : "text-fg"}`}>{r.value}</dd>
+                        <dt className="flex shrink-0 items-center gap-3 text-muted"><r.icon className="size-5 shrink-0 text-orange" />{r.label}</dt>
+                        <dd className={`text-end font-display font-bold ${r.accent ? "text-xl text-orange-600 dark:text-orange" : "text-fg"}`}>
+                          {r.value}
+                          {r.note && (r.href ? <a href={r.href} dir="ltr" className="block text-sm font-semibold text-orange-600 hover:underline dark:text-orange">{r.note}</a> : <span className="block text-sm font-medium text-muted">{r.note}</span>)}
+                        </dd>
                       </div>
                     ))}
                   </dl>
+                  {job.highlights?.length ? (
+                    <div className="mt-6 rounded-2xl bg-orange/[0.07] p-5">
+                      <h3 className="flex items-center gap-2 font-display font-semibold text-fg"><Sparkles className="size-4 text-orange" />{t("jobs.highlights")}</h3>
+                      <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                        {job.highlights.map((h) => <li key={h.en} className="flex items-start gap-2 text-fg"><CheckCircle2 className="mt-0.5 size-[18px] shrink-0 text-orange" />{tl(h, locale)}</li>)}
+                      </ul>
+                    </div>
+                  ) : null}
                   {(job.requirements?.length || job.documents?.length) ? (
                     <div className="mt-6 grid gap-6 sm:grid-cols-2">
                       {[{ title: t("jobs.requirements"), list: job.requirements }, { title: t("jobs.documents"), list: job.documents }].map((b) =>
@@ -161,13 +184,13 @@ export default async function JobPage({ params }: P) {
           </div>
 
           {active && (
-            <div id="job-apply" className="mx-auto mt-20 max-w-3xl scroll-mt-28">
+            <div id="job-apply" className="mx-auto mt-14 max-w-3xl scroll-mt-28">
               <Reveal><ApplyForm defaultJob={job.slug} /></Reveal>
             </div>
           )}
 
           {more.length > 0 && (
-            <div className="mt-24">
+            <div className="mt-14">
               <h2 className="mb-8 font-display text-3xl font-bold text-fg">{t("jobs.more")}</h2>
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{more.map((j) => <JobCard key={j.slug} job={j} />)}</div>
             </div>
@@ -176,4 +199,8 @@ export default async function JobPage({ params }: P) {
       </Section>
     </>
   );
+}
+
+function many_names(job: { countries?: string[] }, locale: string) {
+  return (job.countries ?? []).map((s) => tl(countryBySlug(s)?.name, locale)).filter(Boolean).join(", ");
 }
